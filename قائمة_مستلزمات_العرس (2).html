@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قائمة مستلزمات العرس</title>
+<style>
+  :root{
+    --maroon:#6B1E3C;
+    --maroon-dark:#4A1329;
+    --gold:#B98D2C;
+    --gold-light:#EFE1BC;
+    --cream:#FBF6EC;
+    --ink:#2B231E;
+    --muted:#7A6F62;
+    --line:#E3D8C4;
+    --danger:#A33;
+    --green:#3B6D11;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    font-family:'Tahoma','Segoe UI',sans-serif;
+    color:var(--ink);
+    direction:rtl;
+    padding:0 0 60px;
+  }
+  .top-band{
+    height:10px;
+    background:repeating-linear-gradient(90deg, var(--maroon) 0 24px, var(--gold) 24px 48px);
+  }
+  header{
+    text-align:center;
+    padding:26px 20px 14px;
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .brand-logo{
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    background:var(--maroon-dark);
+    border:3px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .brand-name{
+    font-size:22px;
+    font-weight:700;
+    color:var(--maroon-dark);
+    margin:2px 0 0;
+  }
+  .brand-tag{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:0;
+  }
+  .brand-ig{
+    font-size:12.5px;
+    margin:2px 0 0;
+  }
+  .brand-ig a{
+    color:var(--maroon);
+    text-decoration:none;
+    font-weight:600;
+  }
+  .brand-ig a:hover{ text-decoration:underline; }
+  header h1{
+    margin:14px 0 0;
+    font-size:22px;
+    color:var(--maroon-dark);
+    font-weight:700;
+  }
+  header p{
+    margin:8px 0 0;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .divider{
+    width:100%;
+    max-width:1000px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 20px;
+  }
+  .divider .line{ flex:1; height:1px; background:var(--gold);}
+  .divider .dot{ width:6px; height:6px; border-radius:50%; background:var(--maroon);}
+
+  .container{
+    max-width:1000px;
+    margin:0 auto;
+    padding:20px;
+  }
+
+  .sticky-summary{
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:var(--maroon-dark);
+    color:#fff;
+    border-radius:10px;
+    padding:14px 20px;
+    margin-bottom:22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .sticky-summary .metric{ text-align:center; min-width:100px; }
+  .sticky-summary .metric .num{ font-size:19px; font-weight:700; color:var(--gold-light); }
+  .sticky-summary .metric .lbl{ font-size:11px; opacity:.8; margin-top:2px; }
+  .progress-wrap{ flex:1; min-width:160px; }
+  .progress-bar{
+    height:8px;
+    background:rgba(255,255,255,.2);
+    border-radius:4px;
+    overflow:hidden;
+    margin-top:6px;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--gold);
+    width:0%;
+    transition:width .2s;
+  }
+
+  .category{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:22px;
+    overflow:hidden;
+  }
+  .category-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 20px;
+    background:var(--gold-light);
+    border-bottom:2px solid var(--gold);
+  }
+  .category-header h2{
+    margin:0;
+    font-size:16px;
+    color:var(--maroon-dark);
+  }
+  .category-header .cat-total{
+    font-size:14px;
+    font-weight:700;
+    color:var(--maroon-dark);
+  }
+  .items-wrap{ padding:8px 14px 16px; }
+
+  .client-form .form-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .client-form .field{ display:flex; flex-direction:column; }
+  .client-form .field.full{ margin-bottom:14px; }
+  .client-form label{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:5px;
+  }
+  .client-form textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:8px 10px;
+    font-size:13.5px;
+    font-family:inherit;
+    background:#FEFCF7;
+    color:var(--ink);
+    resize:vertical;
+  }
+  .client-form textarea:focus{
+    outline:none;
+    border-color:var(--maroon);
+    box-shadow:0 0 0 2px var(--gold-light);
+  }
+  #remaining{
+    font-weight:700;
+    color:var(--maroon-dark);
+    background:var(--gold-light);
+    border-color:var(--gold);
+  }
+  @media (max-width:640px){
+    .client-form .form-grid{ grid-template-columns:1fr; }
+  }
+
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th{
+    text-align:right;
+    font-size:11.5px;
+    color:var(--muted);
+    font-weight:600;
+    padding:6px 6px;
+    border-bottom:1px solid var(--line);
+  }
+  td{
+    padding:5px 6px;
+    border-bottom:1px solid #F0EAD9;
+    vertical-align:middle;
+  }
+  tr.bought td{ color:var(--muted); }
+  tr.bought .name-input{ text-decoration:line-through; color:var(--muted); }
+
+  .col-check{width:6%; text-align:center;}
+  .col-name{width:52%;}
+  .col-qty{width:16%;}
+  .col-unit{width:19%;}
+  .col-del{width:7%; text-align:center;}
+
+  input[type="number"], input[type="text"], select{
+    width:100%;
+    height:32px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:0 8px;
+    font-size:13px;
+    background:#FEFCF7;
+    color:var(--ink);
+  }
+  input:focus, select:focus{
+    outline:none;
+    border-color:var(--maroon);
+    box-shadow:0 0 0 2px var(--gold-light);
+  }
+  input[type="checkbox"]{
+    width:18px; height:18px;
+    accent-color:var(--maroon);
+    cursor:pointer;
+  }
+  .del-btn{
+    background:none;
+    border:none;
+    color:var(--danger);
+    font-size:18px;
+    cursor:pointer;
+    line-height:1;
+  }
+  .del-btn:hover{ color:#700; }
+  .add-btn{
+    margin-top:10px;
+    background:var(--cream);
+    border:1px dashed var(--gold);
+    color:var(--maroon-dark);
+    border-radius:6px;
+    padding:8px 14px;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .add-btn:hover{ background:var(--gold-light); }
+
+  .actions{
+    display:flex;
+    gap:10px;
+    margin-top:6px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn{
+    border:1px solid var(--maroon);
+    background:#fff;
+    color:var(--maroon-dark);
+    border-radius:6px;
+    padding:10px 20px;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .btn.primary{ background:var(--maroon); color:#fff; }
+  .btn:hover{ opacity:.9; }
+
+  .closing{
+    max-width:1000px;
+    margin:0 auto 10px;
+    padding:10px 20px 0;
+    font-size:16px;
+    font-weight:700;
+    color:var(--maroon-dark);
+    text-align:center;
+  }
+
+  @media print{
+    .add-btn, .del-btn, .actions, .sticky-summary{ display:none; }
+    td input, td select{ border:none; background:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-band"></div>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 10.5C6 8 8 6 10.5 6c.4-1.7 2-3 3.9-3 2.2 0 4 1.8 4 4 0 .3 0 .6-.1.9C19.9 8.3 21 9.8 21 11.5c0 2.2-1.8 4-4 4H7c-1.7 0-3-1.3-3-3 0-1.1.6-2 1.5-2.5" stroke="#EFE1BC" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 17.5h10M8 15.5v6M12 15.5v6M16 15.5v6" stroke="#EFE1BC" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="brand-name">الشاف أيمن</p>
+      <p class="brand-tag">للأفراح وجميع المناسبات</p>
+      <p class="brand-ig"><a href="https://www.instagram.com/chef_aymen07" target="_blank" rel="noopener">chef_aymen07@</a></p>
+    </div>
+    <h1>قائمة مستلزمات العرس</h1>
+  </header>
+  <div class="divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+
+  <div class="container">
+
+    <div class="category" id="clientCard">
+      <div class="category-header">
+        <h2>معلومات الزبون والمناسبة</h2>
+      </div>
+      <div class="items-wrap client-form">
+        <div class="form-grid">
+          <div class="field">
+            <label>الاسم واللقب</label>
+            <input type="text" id="clientName" placeholder="مثال: أحمد بلعيد">
+          </div>
+          <div class="field">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="clientPhone" placeholder="0555 00 00 00">
+          </div>
+          <div class="field">
+            <label>عدد المدعوين</label>
+            <input type="number" id="guestCount" min="0" placeholder="0">
+          </div>
+          <div class="field">
+            <label>التاريخ</label>
+            <input type="date" id="eventDate">
+          </div>
+          <div class="field">
+            <label>المكان</label>
+            <input type="text" id="eventPlace" placeholder="قاعة الأفراح...">
+          </div>
+          <div class="field">
+            <label>نوع الوجبة</label>
+            <select id="mealType">
+              <option value="عشاء">عشاء</option>
+              <option value="غداء">غداء</option>
+              <option value="عشاء وغداء">عشاء وغداء</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>المينيو</label>
+          <textarea id="menuText" rows="3" placeholder="اكتب تفاصيل الأطباق المقترحة..."></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>تكلفة الخدمة (دج)</label>
+            <input type="number" id="serviceCost" min="0" placeholder="0">
+          </div>
+          <div class="field">
+            <label>العربون (دج)</label>
+            <input type="number" id="deposit" min="0" placeholder="0">
+          </div>
+          <div class="field">
+            <label>الباقي المستحق (دج)</label>
+            <input type="text" id="remaining" readonly value="0">
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>فريق العمل</label>
+          <textarea id="teamText" rows="2" placeholder="أسماء أعضاء الفريق المكلفين بهذه المناسبة..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-summary">
+      <div class="metric">
+        <div class="num" id="totalItems">0</div>
+        <div class="lbl">عدد المواد</div>
+      </div>
+      <div class="progress-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:11px;">
+          <span>ما تم شراؤه</span>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <div id="categoriesWrap"></div>
+
+    <div class="actions">
+      <button class="btn" id="printBtn">طباعة القائمة</button>
+      <button class="btn" id="clearValuesBtn">تصفير الكميات والتأشيرات</button>
+      <button class="btn primary" id="resetAllBtn">إعادة القائمة الافتراضية</button>
+    </div>
+
+  </div>
+  <div class="closing">اللهم يسر وأعن، وتمم بالخير، آمين</div>
+
+<script>
+const UNITS = ["كغ","غ","لتر","مل","علبة","كيس","حبة","رزمة","قارورة","باكيت"];
+
+const DEFAULT_CATEGORIES = [
+  {
+    name: "المواد الغذائية",
+    items: [
+      "مشوية","عين البقرة","أناناس","مايونيز لوسيور","مايونيز","حمص",
+      "فرماج بيك","فرماج وليد","فرماج شيزي","فرماج طبيعي",
+      "كسير باتيه مدخن","كسير باتيه دجاج","خبز توست","عيش سوري",
+      "ورق طاكوس","ورق بوراك عائلة","زبدة ستار","زبدة لابال",
+      "شوكولاتينو","ياغورت طبيعي","زيت","زيت الزيتون","فرينة سيم",
+      "حليب","محلبي","كريم فراش","بيض","روز بسمتي",
+      "معكرونة فرفالي بن عمر","سباغيتي بن عمر","تاغلياتيلي بن عمر",
+      "ماء الزهر","خل","عسل نونورس","طماطم معلبة كاب","طون"
+    ]
+  },
+  {
+    name: "اللحوم البيضاء والحمراء",
+    items: ["لحم غنم","لحم بقري","دجاج كامل","دجاج مقطع","إسكالوب","إسكالوب مقدد","لحم مفروم"]
+  },
+  {
+    name: "الزيتون والمخللات",
+    items: ["زيتون أسود","زيتون أخضر","زيتون أخضر إيطالي","زيتون بنفسجي كبير","كورنيشون","زيتون مشكل (حار ومشوي)","زيتون أسود إيغيري"]
+  },
+  {
+    name: "مواد التنظيف",
+    items: ["أكياس قمامة","سائل تنظيف بويال","جافيل","أجاكس","مناديل ورقية","ورق ألمنيوم","منظف أرضيات"]
+  },
+  {
+    name: "الخضر والفواكه",
+    items: ["بطاطا","جزر","بصل","ثوم","فلفل ألوان","طماطم طازجة","خيار","ليمون","تفاح","موز","عنب","خس","كزبرة","بقدونس","نعناع"]
+  },
+  {
+    name: "التوابل",
+    items: ["ملح","فلفل أسود","كمون","كركم","بابريكا","زنجبيل","قرفة","فلفل حار","زعتر","ورق لوران","هيل","قرنفل","بهارات مشكلة","فلفل حلو"]
+  }
+];
+
+let catCount = 0;
+
+function buildCategory(cat){
+  catCount++;
+  const catId = 'cat' + catCount;
+  const section = document.createElement('div');
+  section.className = 'category ing-cat';
+  section.dataset.catId = catId;
+  section.innerHTML = `
+    <div class="category-header">
+      <h2>${cat.name}</h2>
+      <div class="cat-total" id="${catId}-count">0 مادة</div>
+    </div>
+    <div class="items-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check">✓</th>
+            <th class="col-name">المادة</th>
+            <th class="col-qty">الكمية</th>
+            <th class="col-unit">الوحدة</th>
+            <th class="col-del"></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button class="add-btn">+ إضافة مادة</button>
+    </div>
+  `;
+  document.getElementById('categoriesWrap').appendChild(section);
+
+  const tbody = section.querySelector('tbody');
+  cat.items.forEach(name => addRow(tbody, name));
+
+  section.querySelector('.add-btn').addEventListener('click', () => {
+    addRow(tbody, '');
+    recalcAll();
+  });
+}
+
+function addRow(tbody, name){
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="col-check"><input type="checkbox" class="chk-input"></td>
+    <td class="col-name"><input type="text" class="name-input" value="${name}" placeholder="اسم المادة"></td>
+    <td class="col-qty"><input type="number" class="qty-input" min="0" step="0.01" placeholder="0"></td>
+    <td class="col-unit">
+      <select class="unit-input">
+        ${UNITS.map(u => `<option value="${u}">${u}</option>`).join('')}
+      </select>
+    </td>
+    <td class="col-del"><button class="del-btn" title="حذف">×</button></td>
+  `;
+  tbody.appendChild(tr);
+
+  tr.querySelector('.qty-input').addEventListener('input', recalcAll);
+  tr.querySelector('.chk-input').addEventListener('change', () => {
+    tr.classList.toggle('bought', tr.querySelector('.chk-input').checked);
+    recalcAll();
+  });
+  tr.querySelector('.del-btn').addEventListener('click', () => {
+    tr.remove();
+    recalcAll();
+  });
+}
+
+function recalcAll(){
+  let totalItems = 0;
+  let boughtItems = 0;
+
+  document.querySelectorAll('.ing-cat').forEach(section => {
+    let catItems = 0;
+    let catBought = 0;
+    section.querySelectorAll('tbody tr').forEach(tr => {
+      catItems++;
+      totalItems++;
+      if(tr.querySelector('.chk-input').checked){ boughtItems++; catBought++; }
+    });
+    const countEl = section.querySelector('.cat-total');
+    countEl.textContent = catBought + ' / ' + catItems + ' مادة';
+  });
+
+  document.getElementById('totalItems').textContent = totalItems;
+  document.getElementById('progressText').textContent = boughtItems + ' / ' + totalItems;
+  const pct = totalItems ? (boughtItems / totalItems * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function renderCategories(){
+  document.getElementById('categoriesWrap').innerHTML = '';
+  catCount = 0;
+  DEFAULT_CATEGORIES.forEach(buildCategory);
+  recalcAll();
+}
+
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+document.getElementById('clearValuesBtn').addEventListener('click', () => {
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    tr.querySelector('.qty-input').value = '';
+    tr.querySelector('.chk-input').checked = false;
+    tr.classList.remove('bought');
+  });
+  recalcAll();
+});
+
+document.getElementById('resetAllBtn').addEventListener('click', renderCategories);
+
+function updateRemaining(){
+  const cost = parseFloat(document.getElementById('serviceCost').value) || 0;
+  const dep = parseFloat(document.getElementById('deposit').value) || 0;
+  document.getElementById('remaining').value = Math.round(cost - dep).toLocaleString('ar');
+}
+document.getElementById('serviceCost').addEventListener('input', updateRemaining);
+document.getElementById('deposit').addEventListener('input', updateRemaining);
+updateRemaining();
+
+renderCategories();
+</script>
+</body>
+</html>
